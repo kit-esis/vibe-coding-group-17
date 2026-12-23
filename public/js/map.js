@@ -204,11 +204,33 @@ function showPoi(id) {
   popup.options.autoPan = autoPan;
   $("searchResults").hidden = true;
 }
+function resultIcon(symbol, color) {
+  const icon = document.createElement("span");
+  icon.className = "result-icon";
+  icon.setAttribute("aria-hidden", "true");
+  icon.textContent = symbol;
+  if (color) icon.style.backgroundColor = color;
+  return icon;
+}
+function resultText(title, subtitle) {
+  const text = document.createElement("span");
+  text.className = "result-text";
+  const name = document.createElement("strong");
+  name.textContent = title;
+  text.append(name);
+  if (subtitle) {
+    const address = document.createElement("small");
+    address.textContent = subtitle;
+    text.append(address);
+  }
+  return text;
+}
 function poiButton(p) {
   const button = document.createElement("button");
   button.type = "button";
   button.className = "place-result";
-  button.textContent = [p.title, categoryFor(p.category)?.name, p.address].filter(Boolean).join(" · ");
+  const c = categoryFor(p.category);
+  button.append(resultIcon(c?.icon || "📍", c?.color), resultText(p.title, p.address));
   button.onclick = () => showPoi(p.id);
   return button;
 }
@@ -246,7 +268,7 @@ function runSearch(immediate = false) {
   const matches = allPois.filter(p => [p.title, p.address, categoryFor(p.category)?.name]
     .some(v => String(v || "").toLocaleLowerCase("de").includes(q.toLocaleLowerCase("de"))));
   matches.forEach(p => mine.append(poiButton(p)));
-  if (!matches.length) mine.append(document.createTextNode("Keine Treffer."));
+  if (!matches.length) mine.remove();
   const addresses = section("Adressen");
   if (q.length < 3) { addresses.append(document.createTextNode("Mindestens 3 Zeichen eingeben.")); return; }
   addresses.append(document.createTextNode("Suche läuft …"));
@@ -267,7 +289,8 @@ function runSearch(immediate = false) {
         const button = document.createElement("button");
         button.type = "button";
         button.className = "place-result";
-        button.textContent = place.display_name;
+        const parts = place.display_name.split(", ");
+        button.append(resultIcon("📍"), resultText(parts.shift(), parts.join(", ")));
         button.onclick = () => {
           map.setView([Number(place.lat), Number(place.lon)], 16);
           results.hidden = true;
@@ -275,6 +298,10 @@ function runSearch(immediate = false) {
         };
         addresses.append(button);
       }
+      const attribution = document.createElement("small");
+      attribution.className = "search-attribution";
+      attribution.textContent = "Adressen: © OpenStreetMap / Nominatim";
+      addresses.append(attribution);
     } catch (err) {
       if (err.name !== "AbortError" && version === searchVersion) addresses.textContent = "Adresssuche derzeit nicht verfügbar.";
     }
