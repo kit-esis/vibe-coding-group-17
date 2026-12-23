@@ -10,6 +10,8 @@ const $ = id => document.getElementById(id);
 const form = $("poiForm"), dialog = $("poiDialog"), newBtn = $("newPoiBtn");
 let creating = false, selected = null, editing = null, markers = [], request = 0;
 let saving = false;
+let allPois = [];
+let searchTimer, searchVersion = 0, searchAbort;
 let categories = [];
 const activeFilters = new Set();
 const categoryFor = id => categories.find(c => c.id === id) || categories.find(c => c.id === "sonstiges");
@@ -30,6 +32,7 @@ function setupCategories() {
     const label = document.createElement("label");
     const checkbox = document.createElement("input");
     checkbox.type = "checkbox";
+    checkbox.value = c.id;
     checkbox.checked = false;
     checkbox.addEventListener("change", () => {
       if (checkbox.checked) activeFilters.add(c.id);
@@ -154,6 +157,7 @@ function popupContent(p) {
 
 async function loadPois() {
   const pois = await api("/api/pois");
+  allPois = pois;
   markers.forEach(({marker}) => map.removeLayer(marker));
   markers = pois.map(p => {
     const c = categoryFor(p.category);
@@ -165,9 +169,10 @@ async function loadPois() {
       iconSize: [36, 36], iconAnchor: [18, 36], popupAnchor: [0, -34]});
     const marker = L.marker([p.lat, p.lng], {icon, title: p.title + " – " + c.name});
     marker.bindPopup(popupContent(p));
-    return {marker, category: c.id};
+    return {marker, category: c.id, id: p.id};
   });
   updateVisibility();
+  renderList();
 }
 async function initialize() {
   newBtn.disabled = true;
@@ -177,3 +182,95 @@ async function initialize() {
   newBtn.disabled = false;
 }
 initialize().catch(() => { $("status").textContent = "POIs konnten nicht geladen werden."; });
+
+function showPoi(id) {
+  const entry = markers.find(m => m.id === id);
+  if (!entry) return;
+  // Ein aktiver Filter darf das ausgewählte Ergebnis nicht verstecken.
+  if (activeFilters.size && !activeFilters.has(entry.category)) {
+    activeFilters.add(entry.category);
+    document.querySelectorAll("#filterOptions input").forEach(input => {
+      if (input.value === entry.category) input.checked = true;
+    });
+    updateVisibility();
+  }
+  map.setView(entry.marker.getLatLng(), 16);
+  entry.marker.openPopup();
+  $("searchResults").hidden = true;
+}
+function poiButton(p) {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "place-result";
+  button.textContent = [p.title, categoryFor(p.category)?.name, p.address].filter(Boolean).join(" · ");
+  button.onclick = () => showPoi(p.id);
+  return button;
+}
+function renderList() {
+  const list = $("poiItems");
+  list.replaceChildren();
+  if (!allPois.length) list.textContent = "Noch keine Orte vorhanden.";
+  allPois.forEach(p => list.append(poiButton(p)));
+}
+$("listBtn").setAttribute("aria-expanded", "false");
+$("listBtn").setAttribute("aria-controls", "poiList");
+$("listBtn").onclick = () => {
+  const list = $("poiList");
+  list.hidden = !list.hidden;
+  $("listBtn").setAttribute("aria-expanded", String(!list.hidden));
+};
+const searchBox = $("searchBox"), results = $("searchResults");
+results.hidden = true;
+function section(label) {
+  const group = document.createElement("div");
+  const heading = document.createElement("strong");
+  heading.textContent = label;
+  group.append(heading);
+  results.append(group);
+  return group;
+}
+searchBox.addEventListener("input", () => {
+  const q = searchBox.value.trim(), version = ++searchVersion;
+  clearTimeout(searchTimer);
+  if (searchAbort) searchAbort.abort();
+  results.replaceChildren();
+  results.hidden = !q;
+  if (!q) return;
+  const mine = section("Meine Orte");
+  const matches = allPois.filter(p => [p.title, p.address, categoryFor(p.category)?.name]
+    .some(v => String(v || "").toLocaleLowerCase("de").includes(q.toLocaleLowerCase("de"))));
+  matches.forEach(p => mine.append(poiButton(p)));
+  if (!matches.length) mine.append(document.createTextNode("Keine Treffer."));
+  const addresses = section("Adressen");
+  if (q.length < 3) { addresses.append(document.createTextNode("Mindestens 3 Zeichen eingeben.")); return; }
+  addresses.append(document.createTextNode("Suche läuft …"));
+  searchTimer = setTimeout(async () => {
+    searchAbort = new AbortController();
+    try {
+      const params = new URLSearchParams({q: q + ", Karlsruhe, Deutschland", format: "jsonv2", limit: "5", viewbox: "8.25,49.10,8.55,48.92", bounded: "1"});
+      const response = await fetch("https://nominatim.openstreetmap.org/search?" + params, {signal: searchAbort.signal});
+      if (!response.ok) throw new Error("Suche fehlgeschlagen");
+      const places = await response.json();
+      if (version !== searchVersion) return;
+      addresses.replaceChildren();
+      const heading = document.createElement("strong");
+      heading.textContent = "Adressen";
+      addresses.append(heading);
+      if (!places.length) addresses.append(document.createTextNode("Keine Treffer."));
+      for (const place of places) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "place-result";
+        button.textContent = place.display_name;
+        button.onclick = () => {
+          map.setView([Number(place.lat), Number(place.lon)], 16);
+          results.hidden = true;
+          searchBox.value = place.display_name;
+        };
+        addresses.append(button);
+      }
+    } catch (err) {
+      if (err.name !== "AbortError" && version === searchVersion) addresses.textContent = "Adresssuche derzeit nicht verfügbar.";
+    }
+  }, 1000);
+});
