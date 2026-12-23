@@ -13,13 +13,13 @@
   <header class="navbar">
     <span class="logo">🏰</span>
     <h1>Karlsruhe <span>StadtApp</span></h1>
-    <input id="searchBox" placeholder="Ort oder Adresse suchen">
+    <input id="searchBox" type="search" aria-label="Ort oder Adresse suchen" aria-controls="searchResults" placeholder="Ort oder Adresse suchen">
     <button id="listBtn" type="button">Orte</button>
     <button id="filterBtn" type="button" aria-expanded="false">Filter</button>
     <button id="newPoiBtn" type="button">Neuer POI</button>
   </header>
-  <section id="searchResults"></section>
-  <aside id="poiList" hidden>
+  <section id="searchResults" aria-label="Suchergebnisse" aria-live="polite" hidden></section>
+  <aside id="poiList" aria-label="Liste meiner Orte" hidden>
     <h2>Meine Orte</h2>
     <div id="poiItems"></div>
   </aside>
