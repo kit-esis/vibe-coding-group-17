@@ -68,3 +68,7 @@ select:focus-visible { outline: 3px solid #bd6400; outline-offset: 2px; }
 .result-text strong { font-size: 1rem; color: #172b3a; }
 .result-text small { font-size: .85rem; color: #526475; }
 .search-attribution { display: block; color: #526475; font-size: .7rem; padding: .35rem; }
+
+#searchResults { top: calc(100% + .25rem); left: 0; width: 100%; }
+#searchResults[hidden] { display: none; }
+#poiItems .place-result { display: flex; align-items: center; gap: .65rem; }
