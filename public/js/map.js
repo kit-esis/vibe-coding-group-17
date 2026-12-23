@@ -10,6 +10,41 @@ const $ = id => document.getElementById(id);
 const form = $("poiForm"), dialog = $("poiDialog"), newBtn = $("newPoiBtn");
 let creating = false, selected = null, editing = null, markers = [], request = 0;
 let saving = false;
+let categories = [];
+const hiddenCategories = new Set();
+const categoryFor = id => categories.find(c => c.id === id) || categories.find(c => c.id === "sonstiges");
+
+function updateVisibility() {
+  for (const {marker, category} of markers) {
+    if (hiddenCategories.has(category)) map.removeLayer(marker);
+    else marker.addTo(map);
+  }
+}
+function setupCategories() {
+  const select = $("category");
+  for (const c of categories) {
+    const option = document.createElement("option");
+    option.value = c.id;
+    option.textContent = c.icon + " " + c.name;
+    select.append(option);
+    const label = document.createElement("label");
+    const checkbox = document.createElement("input");
+    checkbox.type = "checkbox";
+    checkbox.checked = true;
+    checkbox.addEventListener("change", () => {
+      if (checkbox.checked) hiddenCategories.delete(c.id);
+      else hiddenCategories.add(c.id);
+      updateVisibility();
+    });
+    label.append(checkbox, document.createTextNode(" " + c.icon + " " + c.name));
+    $("filterOptions").append(label);
+  }
+}
+$("filterBtn").onclick = () => {
+  const panel = $("filterPanel");
+  panel.hidden = !panel.hidden;
+  $("filterBtn").setAttribute("aria-expanded", String(!panel.hidden));
+};
 
 function selectMode(on) {
   creating = on;
@@ -30,6 +65,7 @@ function openForm(point, poi = null) {
   for (const key of ["title", "description", "address", "author"]) {
     $(key).value = poi?.[key] || "";
   }
+  $("category").value = categoryFor(poi?.category)?.id || "sonstiges";
   dialog.showModal();
   $("title").focus();
 }
@@ -66,7 +102,7 @@ form.onsubmit = async e => {
   saving = true;
   const submit = form.querySelector('[type="submit"]');
   submit.disabled = true;
-  const body = Object.fromEntries(["title", "description", "address", "author"].map(k => [k, $(k).value]));
+  const body = Object.fromEntries(["title", "description", "address", "author", "category"].map(k => [k, $(k).value]));
   body.lat = selected.lat;
   body.lng = selected.lng;
   try {
@@ -90,7 +126,7 @@ function popupContent(p) {
   const heading = document.createElement("strong");
   heading.textContent = p.title;
   root.append(heading);
-  for (const value of [p.description, p.address, "Von: " + p.author]) {
+  for (const value of [categoryFor(p.category)?.name, p.description, p.address, "Von: " + p.author]) {
     const line = document.createElement("p");
     line.textContent = value || "";
     root.append(line);
@@ -118,11 +154,26 @@ function popupContent(p) {
 
 async function loadPois() {
   const pois = await api("/api/pois");
-  markers.forEach(m => map.removeLayer(m));
+  markers.forEach(({marker}) => map.removeLayer(marker));
   markers = pois.map(p => {
-    const marker = L.marker([p.lat, p.lng]).addTo(map);
+    const c = categoryFor(p.category);
+    const pin = document.createElement("span");
+    pin.className = "category-pin";
+    pin.style.backgroundColor = c.color;
+    pin.textContent = c.icon;
+    const icon = L.divIcon({className: "category-marker", html: pin,
+      iconSize: [36, 36], iconAnchor: [18, 36], popupAnchor: [0, -34]});
+    const marker = L.marker([p.lat, p.lng], {icon, title: p.title + " – " + c.name});
     marker.bindPopup(popupContent(p));
-    return marker;
+    return {marker, category: c.id};
   });
+  updateVisibility();
 }
-loadPois().catch(() => { $("status").textContent = "POIs konnten nicht geladen werden."; });
+async function initialize() {
+  newBtn.disabled = true;
+  categories = await api("/api/categories");
+  setupCategories();
+  await loadPois();
+  newBtn.disabled = false;
+}
+initialize().catch(() => { $("status").textContent = "POIs konnten nicht geladen werden."; });
