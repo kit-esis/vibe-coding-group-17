@@ -11,12 +11,12 @@ const form = $("poiForm"), dialog = $("poiDialog"), newBtn = $("newPoiBtn");
 let creating = false, selected = null, editing = null, markers = [], request = 0;
 let saving = false;
 let categories = [];
-const hiddenCategories = new Set();
+const activeFilters = new Set();
 const categoryFor = id => categories.find(c => c.id === id) || categories.find(c => c.id === "sonstiges");
 
 function updateVisibility() {
   for (const {marker, category} of markers) {
-    if (hiddenCategories.has(category)) map.removeLayer(marker);
+    if (activeFilters.size > 0 && !activeFilters.has(category)) map.removeLayer(marker);
     else marker.addTo(map);
   }
 }
@@ -30,10 +30,10 @@ function setupCategories() {
     const label = document.createElement("label");
     const checkbox = document.createElement("input");
     checkbox.type = "checkbox";
-    checkbox.checked = true;
+    checkbox.checked = false;
     checkbox.addEventListener("change", () => {
-      if (checkbox.checked) hiddenCategories.delete(c.id);
-      else hiddenCategories.add(c.id);
+      if (checkbox.checked) activeFilters.add(c.id);
+      else activeFilters.delete(c.id);
       updateVisibility();
     });
     label.append(checkbox, document.createTextNode(" " + c.icon + " " + c.name));
