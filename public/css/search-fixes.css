@@ -30,16 +30,16 @@
   right: .15rem;
 }
 
-/* Ortsliste als linke ausklappbare Seitenleiste */
+/* Ortsliste als linke ausklappbare Seitenleiste unterhalb der Navigation */
 #poiList {
   position: fixed;
-  top: 0;
+  top: 4.8rem;
   left: 0;
   z-index: 1200;
   width: min(24rem, 85vw);
-  height: 100vh;
+  height: calc(100vh - 4.8rem);
   max-height: none;
-  padding: 4.5rem 1rem 1rem;
+  padding: 1rem;
   background: white;
   border-right: 1px solid #526475;
   border-bottom: 0;
@@ -60,5 +60,7 @@
 @media (max-width: 600px) {
   #poiList {
     width: 90vw;
+    top: 5.5rem;
+    height: calc(100vh - 5.5rem);
   }
 }
