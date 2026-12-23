@@ -72,3 +72,17 @@ select:focus-visible { outline: 3px solid #bd6400; outline-offset: 2px; }
 #searchResults { top: calc(100% + .25rem); left: 0; width: 100%; }
 #searchResults[hidden] { display: none; }
 #poiItems .place-result { display: flex; align-items: center; gap: .65rem; }
+
+/* Routing controls */
+#routePanel { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; padding: .5rem 1rem; background: white; border-bottom: 1px solid #526475; }
+#routePanel[hidden] { display: none; }
+#routeTitle { overflow-wrap: anywhere; }
+#routeMode { width: auto; }
+#routeStatus { flex: 1 1 12rem; }
+.route-result-row { display: flex; align-items: center; gap: .4rem; }
+.route-result-row .place-result { flex: 1; min-width: 0; width: auto; }
+.route-button { font-size: .85rem; padding: .35rem .55rem; }
+@media (max-width: 480px) {
+  .route-result-row { flex-wrap: wrap; }
+  .route-result-row .place-result { flex-basis: 100%; }
+}
