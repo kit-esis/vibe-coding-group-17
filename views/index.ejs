@@ -1,7 +1,21 @@
 <!doctype html>
-<html>
-<head><title><%= title %></title></head>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title><%= title %></title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="/css/app.css">
+  <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script defer src="/js/map.js"></script>
+</head>
 <body>
-  <h1><%= message %></h1>
+  <header class="navbar">
+    <span class="logo" aria-hidden="true">🏰</span>
+    <h1>Karlsruhe <span>StadtApp</span></h1>
+  </header>
+  <main id="map" aria-label="Interaktive Karte von Karlsruhe"></main>
+  <noscript>Bitte aktiviere JavaScript, um die Karte anzuzeigen.</noscript>
 </body>
 </html>
