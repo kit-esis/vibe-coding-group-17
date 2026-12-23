@@ -1,10 +1,31 @@
 * { box-sizing: border-box; }
 html, body { height: 100%; margin: 0; }
-body { display:flex; flex-direction:column; font-family:system-ui; color:#172b3a; background:#f3f5f7; }
-.navbar { display:flex; align-items:center; gap:.65rem; padding:.65rem 1.25rem; background:#fff; border-bottom:1px solid #dce2e6; }
-.logo { font-size:22px; }
-#map { flex:1; }
-#newPoiBtn { margin-left:auto; }
-#poiForm { position:absolute; top:70px; right:20px; z-index:1000; background:white; padding:15px; display:flex; flex-direction:column; gap:8px; width:280px; box-shadow:0 2px 8px #999; }
-#poiForm[hidden] { display:none; }
-textarea { min-height:80px; }
+body { display: flex; flex-direction: column; font: 1.125rem/1.5 system-ui, sans-serif; color: #172b3a; background: #f3f5f7; }
+.navbar { display: flex; align-items: center; gap: .65rem; padding: .6rem 1rem; background: white; border-bottom: 1px solid #dce2e6; }
+.logo { font-size: 1.5rem; }
+h1 { margin: 0; font-size: 1.25rem; line-height: 1.2; }
+#newPoiBtn { margin-left: auto; }
+button, input, textarea { font: inherit; }
+button { min-height: 44px; padding: .5rem .85rem; border: 1px solid #173b57; border-radius: .5rem; background: #173b57; color: white; cursor: pointer; }
+button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px solid #bd6400; outline-offset: 2px; }
+#status { margin: 0; padding: .4rem 1rem; background: #fff1c4; color: #302400; }
+#status:empty { display: none; }
+#map { flex: 1; min-height: 0; width: 100%; }
+#map.selecting { cursor: crosshair; }
+dialog { position: fixed; inset: 0; margin: auto; width: min(92vw, 36rem); max-height: 90dvh; overflow: auto; border: 1px solid #526475; border-radius: .8rem; padding: 1.25rem; color: #172b3a; background: white; font-size: 1.25rem; }
+dialog::backdrop { background: rgb(0 0 0 / 45%); }
+#poiForm { display: flex; flex-direction: column; gap: .55rem; }
+#poiForm h2 { margin: 0 0 .4rem; font-size: 1.6rem; }
+label { font-weight: 600; }
+input, textarea { width: 100%; min-height: 44px; border: 1px solid #526475; border-radius: .35rem; padding: .5rem; background: white; color: #172b3a; }
+.actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: .5rem; }
+#cancelPoi { background: white; color: #173b57; }
+.leaflet-popup-content { font-size: 1.15rem; line-height: 1.5; overflow-wrap: anywhere; }
+.leaflet-popup-content button { margin: .25rem .25rem .25rem 0; }
+@media (max-width: 480px) {
+  .navbar { padding: .5rem; gap: .4rem; }
+  .navbar h1 { font-size: 1.05rem; }
+  .navbar h1 span { display: none; }
+  dialog { padding: .85rem; }
+  .leaflet-control-zoom a { width: 44px !important; height: 44px !important; line-height: 44px !important; }
+}

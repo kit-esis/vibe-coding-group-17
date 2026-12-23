@@ -11,19 +11,28 @@
 </head>
 <body>
   <header class="navbar">
-    <span class="logo">🏰</span>
+    <span class="logo" aria-hidden="true">🏰</span>
     <h1>Karlsruhe <span>StadtApp</span></h1>
-    <button id="newPoiBtn">Neuer POI</button>
+    <button id="newPoiBtn" type="button" aria-pressed="false">Neuer POI</button>
   </header>
-  <main id="map"></main>
-
-  <form id="poiForm" hidden>
-    <input id="title" placeholder="Titel" required>
-    <textarea id="description" placeholder="Beschreibung"></textarea>
-    <input id="address" placeholder="Adresse">
-    <input id="author" placeholder="Autor:in" required>
-    <button type="submit">Speichern</button>
-    <button type="button" id="cancelPoi">Abbrechen</button>
-  </form>
+  <p id="status" role="status" aria-live="polite"></p>
+  <main id="map" aria-label="Interaktive Karte von Karlsruhe"></main>
+  <dialog id="poiDialog" aria-labelledby="dialogTitle">
+    <form id="poiForm">
+      <h2 id="dialogTitle">Neuer POI</h2>
+      <label for="title">Titel</label>
+      <input id="title" required maxlength="200">
+      <label for="description">Beschreibung</label>
+      <textarea id="description" rows="3"></textarea>
+      <label for="address">Adresse</label>
+      <input id="address">
+      <label for="author">Autor:in</label>
+      <input id="author" required maxlength="200">
+      <div class="actions">
+        <button type="submit">Speichern</button>
+        <button type="button" id="cancelPoi">Abbrechen</button>
+      </div>
+    </form>
+  </dialog>
 </body>
 </html>
