@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="/css/search-fixes.css">
   <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script defer src="/js/map.js"></script>
+  <script defer src="/js/routing.js"></script>
 </head>
 <body>
   <header class="navbar">
@@ -32,6 +33,17 @@
     <fieldset><legend>Nach Kategorien filtern</legend><div id="filterOptions"></div></fieldset>
   </section>
   <p id="status" role="status"></p>
+  <section id="routePanel" aria-label="Routenplanung" hidden>
+    <strong id="routeTitle">Route</strong>
+    <label for="routeMode">Verkehrsmittel</label>
+    <select id="routeMode">
+      <option value="foot">Zu Fuß</option>
+      <option value="bike">Fahrrad</option>
+      <option value="car">Auto</option>
+    </select>
+    <span id="routeStatus" role="status" aria-live="polite"></span>
+    <button id="hideRoute" type="button">Route ausblenden</button>
+  </section>
   <main id="map"></main>
   <dialog id="poiDialog" aria-labelledby="dialogTitle">
     <form id="poiForm">
