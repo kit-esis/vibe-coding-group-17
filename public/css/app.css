@@ -51,3 +51,9 @@ select:focus-visible { outline: 3px solid #bd6400; outline-offset: 2px; }
 #poiList h2 { margin: 0 0 .5rem; }
 .place-result { display: block; width: 100%; text-align: left; margin: .25rem 0; background: white; color: #173b57; overflow-wrap: anywhere; }
 .place-result:hover, .place-result:focus-visible { background: #e7eff6; }
+
+#searchForm { display: flex; align-items: center; flex: 1 1 15rem; min-width: 0; gap: .25rem; }
+#searchForm #searchBox { flex: 1 1 8rem; width: 0; min-width: 0; }
+#searchBox::-webkit-search-cancel-button { -webkit-appearance: none; }
+#searchForm button { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 44px; padding: 0; min-width: 44px; }
+#clearSearch { background: white; color: #173b57; font-size: 1.5rem; }
