@@ -6,6 +6,7 @@
   <title><%= title %></title>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
   <link rel="stylesheet" href="/css/app.css">
+  <link rel="stylesheet" href="/css/search-fixes.css">
   <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script defer src="/js/map.js"></script>
 </head>
@@ -16,10 +17,8 @@
     <form id="searchForm" role="search">
       <input id="searchBox" type="search" aria-label="Ort oder Adresse suchen" aria-controls="searchResults" placeholder="Ort oder Adresse suchen">
       <button id="clearSearch" type="button" aria-label="Suchfeld löschen" title="Suchfeld löschen">×</button>
-      <button id="submitSearch" type="submit" aria-label="Suche bestätigen" title="Suche bestätigen">
-        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>
-      </button>
-        </form>
+      <button id="submitSearch" type="submit" aria-label="Suche bestätigen" title="Suche bestätigen">🔍</button>
+    </form>
     <button id="listBtn" type="button">Orte</button>
     <button id="filterBtn" type="button" aria-expanded="false">Filter</button>
     <button id="newPoiBtn" type="button">Neuer POI</button>
