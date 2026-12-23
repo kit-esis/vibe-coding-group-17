@@ -159,7 +159,7 @@ function popupContent(p) {
       await loadPois();
     } catch (_) { alert("POI konnte nicht gelöscht werden."); }
   };
-  root.append(edit, remove);
+  root.append(routeButton([p.lat, p.lng], p.title), edit, remove);
   return root;
 }
 
@@ -240,7 +240,10 @@ function poiButton(p) {
   const subtitle = [c?.name, p.address].filter(Boolean).join(" · ");
   button.append(resultIcon(c?.icon || "📍", c?.color), resultText(p.title, subtitle));
   button.onclick = () => showPoi(p.id);
-  return button;
+  const row = document.createElement("div");
+  row.className = "route-result-row";
+  row.append(button, routeButton([p.lat, p.lng], p.title));
+  return row;
 }
 function renderList() {
   const list = $("poiItems");
@@ -305,7 +308,10 @@ function runSearch(immediate = false) {
           results.hidden = true;
           searchBox.value = place.display_name;
         };
-        addresses.append(button);
+        const row = document.createElement("div");
+        row.className = "route-result-row";
+        row.append(button, routeButton([Number(place.lat), Number(place.lon)], place.display_name));
+        addresses.append(row);
       }
       const attribution = document.createElement("small");
       attribution.className = "search-attribution";
