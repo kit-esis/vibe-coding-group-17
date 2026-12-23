@@ -11,33 +11,32 @@
 </head>
 <body>
   <header class="navbar">
-    <span class="logo" aria-hidden="true">🏰</span>
+    <span class="logo">🏰</span>
     <h1>Karlsruhe <span>StadtApp</span></h1>
-    <button id="filterBtn" type="button" aria-expanded="false" aria-controls="filterPanel">Filter</button>
-    <button id="newPoiBtn" type="button" aria-pressed="false">Neuer POI</button>
+    <input id="searchBox" placeholder="Ort oder Adresse suchen">
+    <button id="listBtn" type="button">Orte</button>
+    <button id="filterBtn" type="button" aria-expanded="false">Filter</button>
+    <button id="newPoiBtn" type="button">Neuer POI</button>
   </header>
+  <section id="searchResults"></section>
+  <aside id="poiList" hidden>
+    <h2>Meine Orte</h2>
+    <div id="poiItems"></div>
+  </aside>
   <section id="filterPanel" hidden aria-label="Kategorien filtern">
-    <fieldset><legend>Nach Kategorien filtern</legend><p>Ohne Auswahl werden alle POIs angezeigt.</p><div id="filterOptions"></div></fieldset>
+    <fieldset><legend>Nach Kategorien filtern</legend><div id="filterOptions"></div></fieldset>
   </section>
-  <p id="status" role="status" aria-live="polite"></p>
-  <main id="map" aria-label="Interaktive Karte von Karlsruhe"></main>
+  <p id="status" role="status"></p>
+  <main id="map"></main>
   <dialog id="poiDialog" aria-labelledby="dialogTitle">
     <form id="poiForm">
       <h2 id="dialogTitle">Neuer POI</h2>
-      <label for="title">Titel</label>
-      <input id="title" required maxlength="200">
-      <label for="category">Kategorie</label>
-      <select id="category" required></select>
-      <label for="description">Beschreibung</label>
-      <textarea id="description" rows="3"></textarea>
-      <label for="address">Adresse</label>
-      <input id="address">
-      <label for="author">Autor:in</label>
-      <input id="author" required maxlength="200">
-      <div class="actions">
-        <button type="submit">Speichern</button>
-        <button type="button" id="cancelPoi">Abbrechen</button>
-      </div>
+      <label>Titel</label><input id="title" required>
+      <label>Kategorie</label><select id="category"></select>
+      <label>Beschreibung</label><textarea id="description"></textarea>
+      <label>Adresse</label><input id="address">
+      <label>Autor:in</label><input id="author" required>
+      <div class="actions"><button type="submit">Speichern</button><button type="button" id="cancelPoi">Abbrechen</button></div>
     </form>
   </dialog>
 </body>
