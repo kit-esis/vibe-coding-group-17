@@ -42,3 +42,12 @@ input, textarea { width: 100%; min-height: 44px; border: 1px solid #526475; bord
 select { font: inherit; min-height: 44px; width: 100%; padding: .5rem; border: 1px solid #526475; border-radius: .35rem; background: white; color: #172b3a; }
 select:focus-visible { outline: 3px solid #bd6400; outline-offset: 2px; }
 .category-pin { display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; border: 2px solid white; border-radius: 50% 50% 50% 4px; box-shadow: 0 1px 5px #0008; font-size: 19px; line-height: 1; }
+
+.navbar { flex-wrap: wrap; }
+#searchBox { width: auto; flex: 1 1 12rem; min-width: 0; }
+#searchResults, #poiList { background: white; padding: .75rem 1rem; overflow: auto; max-height: 32vh; border-bottom: 1px solid #526475; }
+#searchResults[hidden], #poiList[hidden] { display: none; }
+#searchResults > div + div { margin-top: .75rem; }
+#poiList h2 { margin: 0 0 .5rem; }
+.place-result { display: block; width: 100%; text-align: left; margin: .25rem 0; background: white; color: #173b57; overflow-wrap: anywhere; }
+.place-result:hover, .place-result:focus-visible { background: #e7eff6; }
