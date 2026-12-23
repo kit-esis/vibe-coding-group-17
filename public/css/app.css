@@ -29,3 +29,16 @@ input, textarea { width: 100%; min-height: 44px; border: 1px solid #526475; bord
   dialog { padding: .85rem; }
   .leaflet-control-zoom a { width: 44px !important; height: 44px !important; line-height: 44px !important; }
 }
+
+.navbar { flex-wrap: wrap; }
+#filterBtn { margin-left: auto; }
+#newPoiBtn { margin-left: 0; }
+#filterPanel { padding: .6rem 1rem; background: white; border-bottom: 1px solid #dce2e6; }
+#filterPanel[hidden] { display: none; }
+#filterPanel fieldset { margin: 0; border: 1px solid #526475; border-radius: .4rem; }
+#filterOptions { display: flex; flex-wrap: wrap; gap: .3rem 1rem; }
+#filterOptions label { display: flex; align-items: center; gap: .3rem; min-height: 44px; cursor: pointer; }
+#filterOptions input { width: 1.25rem; min-height: 1.25rem; }
+select { font: inherit; min-height: 44px; width: 100%; padding: .5rem; border: 1px solid #526475; border-radius: .35rem; background: white; color: #172b3a; }
+select:focus-visible { outline: 3px solid #bd6400; outline-offset: 2px; }
+.category-pin { display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; border: 2px solid white; border-radius: 50% 50% 50% 4px; box-shadow: 0 1px 5px #0008; font-size: 19px; line-height: 1; }
