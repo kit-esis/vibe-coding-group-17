@@ -16,11 +16,19 @@ let categories = [];
 const activeFilters = new Set();
 const categoryFor = id => categories.find(c => c.id === id) || categories.find(c => c.id === "sonstiges");
 
+function matchesActiveFilters(category) {
+  return activeFilters.size === 0 || activeFilters.has(category);
+}
+function poiMatchesFilters(p) {
+  return matchesActiveFilters(categoryFor(p.category)?.id);
+}
 function updateVisibility() {
   for (const {marker, category} of markers) {
-    if (activeFilters.size > 0 && !activeFilters.has(category)) map.removeLayer(marker);
+    if (!matchesActiveFilters(category)) map.removeLayer(marker);
     else marker.addTo(map);
   }
+  renderList();
+  if (!$("searchResults").hidden) runSearch();
 }
 function setupCategories() {
   const select = $("category");
@@ -172,7 +180,6 @@ async function loadPois() {
     return {marker, category: c.id, id: p.id};
   });
   updateVisibility();
-  renderList();
 }
 async function initialize() {
   newBtn.disabled = true;
@@ -237,8 +244,9 @@ function poiButton(p) {
 function renderList() {
   const list = $("poiItems");
   list.replaceChildren();
-  if (!allPois.length) list.textContent = "Noch keine Orte vorhanden.";
-  allPois.forEach(p => list.append(poiButton(p)));
+  const visiblePois = allPois.filter(poiMatchesFilters);
+  if (!visiblePois.length) list.textContent = activeFilters.size ? "Keine Orte für die gewählten Filter." : "Noch keine Orte vorhanden.";
+  visiblePois.forEach(p => list.append(poiButton(p)));
 }
 $("listBtn").setAttribute("aria-expanded", "false");
 $("listBtn").setAttribute("aria-controls", "poiList");
@@ -265,7 +273,7 @@ function runSearch(immediate = false) {
   results.hidden = !q;
   if (!q) return;
   const mine = section("Meine Orte");
-  const matches = allPois.filter(p => [p.title, p.address, categoryFor(p.category)?.name]
+  const matches = allPois.filter(p => poiMatchesFilters(p) && [p.title, p.address, categoryFor(p.category)?.name]
     .some(v => String(v || "").toLocaleLowerCase("de").includes(q.toLocaleLowerCase("de"))));
   matches.forEach(p => mine.append(poiButton(p)));
   if (!matches.length) mine.remove();
