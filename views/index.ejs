@@ -3,7 +3,6 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#ffffff">
   <title><%= title %></title>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
   <link rel="stylesheet" href="/css/app.css">
@@ -12,10 +11,19 @@
 </head>
 <body>
   <header class="navbar">
-    <span class="logo" aria-hidden="true">🏰</span>
+    <span class="logo">🏰</span>
     <h1>Karlsruhe <span>StadtApp</span></h1>
+    <button id="newPoiBtn">Neuer POI</button>
   </header>
-  <main id="map" aria-label="Interaktive Karte von Karlsruhe"></main>
-  <noscript>Bitte aktiviere JavaScript, um die Karte anzuzeigen.</noscript>
+  <main id="map"></main>
+
+  <form id="poiForm" hidden>
+    <input id="title" placeholder="Titel" required>
+    <textarea id="description" placeholder="Beschreibung"></textarea>
+    <input id="address" placeholder="Adresse">
+    <input id="author" placeholder="Autor:in" required>
+    <button type="submit">Speichern</button>
+    <button type="button" id="cancelPoi">Abbrechen</button>
+  </form>
 </body>
 </html>
