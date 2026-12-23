@@ -237,7 +237,8 @@ function poiButton(p) {
   button.type = "button";
   button.className = "place-result";
   const c = categoryFor(p.category);
-  button.append(resultIcon(c?.icon || "📍", c?.color), resultText(p.title, p.address));
+  const subtitle = [c?.name, p.address].filter(Boolean).join(" · ");
+  button.append(resultIcon(c?.icon || "📍", c?.color), resultText(p.title, subtitle));
   button.onclick = () => showPoi(p.id);
   return button;
 }
