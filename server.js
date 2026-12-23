@@ -22,29 +22,35 @@ app.use(express.static(path.join(__dirname, "public")));
 
 function readData() {
   if (!fs.existsSync(DATA)) return { pois: [] };
-  const data = JSON.parse(fs.readFileSync(DATA, "utf8"));
-  let changed = false;
-  for (const poi of data.pois) {
-    if (!validCategory(poi.category)) {
-      poi.category = defaultCategory;
-      changed = true;
-    }
-  }
-  if (changed) writeData(data);
-  return data;
+  return JSON.parse(fs.readFileSync(DATA, "utf8"));
 }
 function writeData(data) {
   fs.mkdirSync(path.dirname(DATA), { recursive: true });
   fs.writeFileSync(DATA, JSON.stringify(data, null, 2));
 }
 
-app.get("/", (req, res) => {
-  res.render("index", { title: "Karlsruhe | StadtApp" });
-});
-
+app.get("/", (req, res) => res.render("index", { title: "Karlsruhe | StadtApp" }));
 app.get("/api/categories", (req, res) => res.json(categories));
-
 app.get("/api/pois", (req, res) => res.json(readData().pois));
+
+app.get("/api/search", async (req, res) => {
+  const q = String(req.query.q || "").trim();
+  if (!q) return res.json({ pois: [], addresses: [] });
+
+  const pois = readData().pois.filter(p =>
+    [p.title, p.category, p.address].join(" ").toLowerCase().includes(q.toLowerCase())
+  );
+
+  try {
+    const response = await fetch("https://nominatim.openstreetmap.org/search?format=json&limit=5&city=Karlsruhe&q=" + encodeURIComponent(q), {
+      headers: { "User-Agent": "Karlsruhe-StadtApp" }
+    });
+    const addresses = response.ok ? await response.json() : [];
+    res.json({ pois, addresses });
+  } catch (_) {
+    res.json({ pois, addresses: [] });
+  }
+});
 
 app.post("/api/pois", (req, res) => {
   const data = readData();
@@ -60,8 +66,6 @@ app.put("/api/pois/:id", (req, res) => {
   const data = readData();
   const index = data.pois.findIndex(p => p.id === req.params.id);
   if (index < 0) return res.sendStatus(404);
-  if (req.body.category !== undefined && !validCategory(req.body.category))
-    return res.status(400).json({ error: "Ungültige Kategorie" });
   data.pois[index] = { ...data.pois[index], ...req.body, id: data.pois[index].id };
   writeData(data);
   res.json(data.pois[index]);
