@@ -194,8 +194,14 @@ function showPoi(id) {
     });
     updateVisibility();
   }
-  map.setView(entry.marker.getLatLng(), 16);
+  // Das Popup darf den Kartenmittelpunkt nicht durch Auto-Pan verschieben.
+  const popup = entry.marker.getPopup();
+  const autoPan = popup.options.autoPan;
+  popup.options.autoPan = false;
+  map.stop();
+  map.setView(entry.marker.getLatLng(), 16, {animate: false});
   entry.marker.openPopup();
+  popup.options.autoPan = autoPan;
   $("searchResults").hidden = true;
 }
 function poiButton(p) {
@@ -229,7 +235,7 @@ function section(label) {
   results.append(group);
   return group;
 }
-searchBox.addEventListener("input", () => {
+function runSearch(immediate = false) {
   const q = searchBox.value.trim(), version = ++searchVersion;
   clearTimeout(searchTimer);
   if (searchAbort) searchAbort.abort();
@@ -244,7 +250,7 @@ searchBox.addEventListener("input", () => {
   const addresses = section("Adressen");
   if (q.length < 3) { addresses.append(document.createTextNode("Mindestens 3 Zeichen eingeben.")); return; }
   addresses.append(document.createTextNode("Suche läuft …"));
-  searchTimer = setTimeout(async () => {
+  const searchAddresses = async () => {
     searchAbort = new AbortController();
     try {
       const params = new URLSearchParams({q: q + ", Karlsruhe, Deutschland", format: "jsonv2", limit: "5", viewbox: "8.25,49.10,8.55,48.92", bounded: "1"});
@@ -272,5 +278,21 @@ searchBox.addEventListener("input", () => {
     } catch (err) {
       if (err.name !== "AbortError" && version === searchVersion) addresses.textContent = "Adresssuche derzeit nicht verfügbar.";
     }
-  }, 1000);
+  };
+  if (immediate) searchAddresses();
+  else searchTimer = setTimeout(searchAddresses, 1000);
+}
+searchBox.addEventListener("input", () => runSearch());
+$("clearSearch").onclick = () => {
+  searchBox.value = "";
+  runSearch();
+  searchBox.focus();
+};
+$("searchForm").addEventListener("submit", e => {
+  e.preventDefault();
+  if (!searchBox.value.trim()) return;
+  // Vorhandene lokale Treffer sofort anzeigen, sonst Adresssuche starten.
+  const first = results.querySelector(".place-result");
+  if (first && !results.hidden) first.click();
+  else runSearch(true);
 });
