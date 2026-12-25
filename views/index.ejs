@@ -1,60 +1,25 @@
 <!doctype html>
 <html lang="de">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title><%= title %></title>
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-  <link rel="stylesheet" href="/css/app.css">
-  <link rel="stylesheet" href="/css/search-fixes.css">
-  <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-  <script defer src="/js/map.js"></script>
-  <script defer src="/js/routing.js"></script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title><%= title %></title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="/css/app.css"><link rel="stylesheet" href="/css/search-fixes.css">
+<script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script defer src="/js/map.js"></script><script defer src="/js/routing.js"></script><script defer src="/js/tours.js"></script>
 </head>
 <body>
-  <header class="navbar">
-    <span class="logo">🏰</span>
-    <h1>Karlsruhe <span>StadtApp</span></h1>
-    <form id="searchForm" role="search">
-      <input id="searchBox" type="search" aria-label="Ort oder Adresse suchen" aria-controls="searchResults" placeholder="Ort oder Adresse suchen">
-      <button id="clearSearch" type="button" aria-label="Suchfeld löschen" title="Suchfeld löschen">×</button>
-      <button id="submitSearch" type="submit" aria-label="Suche bestätigen" title="Suche bestätigen">🔍</button>
-    </form>
-    <button id="listBtn" type="button">Orte</button>
-    <button id="filterBtn" type="button" aria-expanded="false">Filter</button>
-    <button id="newPoiBtn" type="button">Neuer POI</button>
-  </header>
-  <section id="searchResults" aria-label="Suchergebnisse" aria-live="polite" hidden></section>
-  <aside id="poiList" aria-label="Liste meiner Orte" hidden>
-    <h2>Meine Orte</h2>
-    <div id="poiItems"></div>
-  </aside>
-  <section id="filterPanel" hidden aria-label="Kategorien filtern">
-    <fieldset><legend>Nach Kategorien filtern</legend><div id="filterOptions"></div></fieldset>
-  </section>
-  <p id="status" role="status"></p>
-  <section id="routePanel" aria-label="Routenplanung" hidden>
-    <strong id="routeTitle">Route</strong>
-    <label for="routeMode">Verkehrsmittel</label>
-    <select id="routeMode">
-      <option value="foot">Zu Fuß</option>
-      <option value="bike">Fahrrad</option>
-      <option value="car">Auto</option>
-    </select>
-    <span id="routeStatus" role="status" aria-live="polite"></span>
-    <button id="hideRoute" type="button">Route ausblenden</button>
-  </section>
-  <main id="map"></main>
-  <dialog id="poiDialog" aria-labelledby="dialogTitle">
-    <form id="poiForm">
-      <h2 id="dialogTitle">Neuer POI</h2>
-      <label>Titel</label><input id="title" required>
-      <label>Kategorie</label><select id="category"></select>
-      <label>Beschreibung</label><textarea id="description"></textarea>
-      <label>Adresse</label><input id="address">
-      <label>Autor:in</label><input id="author" required>
-      <div class="actions"><button type="submit">Speichern</button><button type="button" id="cancelPoi">Abbrechen</button></div>
-    </form>
-  </dialog>
+<header class="navbar">
+<span class="logo">🏰</span><h1>Karlsruhe <span>StadtApp</span></h1>
+<form id="searchForm" role="search"><input id="searchBox" type="search" placeholder="Ort oder Adresse suchen"><button id="clearSearch" type="button">×</button><button id="submitSearch" type="submit">🔍</button></form>
+<button id="listBtn">Orte</button><button id="tourBtn">Touren</button><button id="filterBtn">Filter</button><button id="newPoiBtn">Neuer POI</button>
+</header>
+<section id="searchResults" hidden></section>
+<aside id="poiList" hidden><h2>Meine Orte</h2><div id="poiItems"></div></aside>
+<aside id="tourPanel" hidden><h2>Touren</h2><button id="newTourBtn">Neue Tour</button><div id="tourItems"></div></aside>
+<section id="filterPanel" hidden><div id="filterOptions"></div></section>
+<p id="status"></p><section id="routePanel" hidden></section>
+<main id="map"></main>
+<dialog id="poiDialog"><form id="poiForm"><h2>Neuer POI</h2><label>Titel</label><input id="title" required><label>Kategorie</label><select id="category"></select><label>Beschreibung</label><textarea id="description"></textarea><label>Adresse</label><input id="address"><label>Autor:in</label><input id="author" required><button type="submit">Speichern</button><button type="button" id="cancelPoi">Abbrechen</button></form></dialog>
 </body>
 </html>
