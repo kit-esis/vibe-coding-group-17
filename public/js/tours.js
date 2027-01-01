@@ -147,3 +147,17 @@ function initTours() {
   tourEl("closeTourBtn").onclick = clearTourLayers;
 }
 window.addEventListener("load",initTours);
+
+async function refreshActiveTour() {
+  const id = tourState.active;
+  try {
+    const tours = await tourApi("/api/tours");
+    if (tourState.active !== id) return;
+    const tour = tours.find(t => t.id === id);
+    if (tour) await showTour(tour);
+    else clearTourLayers();
+    await loadTours();
+  } catch (_) {
+    tourEl("tourStatus").textContent = "Tour konnte nicht aktualisiert werden.";
+  }
+}
