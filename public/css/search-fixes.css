@@ -25,44 +25,44 @@
 #submitSearch { right: .15rem; }
 
 
-/* Ortsliste links unterhalb der Navigation */
-#poiList {
-  position: fixed;
-  top: 4.8rem;
-  left: 0;
-  z-index: 1200;
-  width: min(24rem, 85vw);
-  height: calc(100vh - 4.8rem);
-  max-height: none;
-  padding: 1rem;
-  background: white;
-  border-right: 1px solid #526475;
-  border-bottom: 0;
-  box-shadow: 2px 0 12px #0003;
-  overflow-y: auto;
+/* Werkzeuge liegen im normalen Layoutfluss, nicht über der Karte. */
+#mapPanels {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  flex: 0 1 auto;
+  min-height: 0;
+  max-height: 55dvh;
+  overflow: auto;
 }
-
-#poiList[hidden] { display: none; }
-
+#mapPanels > [hidden] { display: none; }
+#mapPanels > #poiList,
+#mapPanels > #tourPanel,
+#mapPanels > #filterPanel {
+  position: static;
+  flex: 1 1 17rem;
+  min-width: 0;
+  width: auto;
+  height: auto;
+  max-height: 40dvh;
+  overflow: auto;
+  padding: .75rem 1rem;
+  background: white;
+  border: 1px solid #dce2e6;
+  box-shadow: none;
+}
+#mapPanels h2 { margin: 0 0 .5rem; }
 #poiItems .place-result {
   width: 100%;
   margin: .25rem 0;
   text-align: left;
 }
-
-/* Filterpanel und Karteninhalt werden nach rechts gerückt,
-   wenn die Ortsliste geöffnet ist */
-body:has(#poiList:not([hidden])) #filterPanel {
-  margin-left: min(24rem, 85vw);
-}
-
+#filterOptions { display: flex; flex-wrap: wrap; gap: .3rem 1rem; }
 @media (max-width: 600px) {
-  #poiList {
-    width: 90vw;
-    top: 5.5rem;
-    height: calc(100vh - 5.5rem);
-  }
-  body:has(#poiList:not([hidden])) #filterPanel {
-    margin-left: 0;
+  #mapPanels > #poiList,
+  #mapPanels > #tourPanel,
+  #mapPanels > #filterPanel {
+    flex-basis: 100%;
+    max-height: 25dvh;
   }
 }
