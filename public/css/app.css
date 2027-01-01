@@ -86,3 +86,21 @@ select:focus-visible { outline: 3px solid #bd6400; outline-offset: 2px; }
   .route-result-row { flex-wrap: wrap; }
   .route-result-row .place-result { flex-basis: 100%; }
 }
+
+/* Tour list and non-modal editor keep the map clickable during selection. */
+#tourPanel, #tourEditor, #tourRoutePanel {
+  background: white; padding: .65rem 1rem; border-bottom: 1px solid #526475;
+  overflow: auto; max-height: 36vh;
+}
+#tourPanel[hidden], #tourRoutePanel[hidden] { display: none; }
+#tourPanel h2, #tourEditor h2 { margin: 0 0 .4rem; }
+#tourEditor label { display: block; margin: .4rem 0; }
+#tourEditor p { margin: .35rem 0; }
+.tour-row { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; margin: .4rem 0; }
+.tour-row span { flex: 1 1 10rem; }
+#tourRoutePanel { display: flex; align-items: center; flex-wrap: wrap; gap: .6rem; }
+.tour-number {
+  display: flex; align-items: center; justify-content: center;
+  width: 32px; height: 32px; border: 2px solid white; border-radius: 50%;
+  background: #173b57; color: white; font-weight: bold; box-shadow: 0 1px 5px #0008;
+}
