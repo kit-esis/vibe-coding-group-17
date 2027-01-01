@@ -24,44 +24,55 @@
 #clearSearch { right: 2.4rem; font-size: 1.4rem; }
 #submitSearch { right: .15rem; }
 
-/* Ortsliste links unterhalb der Navigation */
-#poiList {
-  position: fixed;
-  top: 4.8rem;
-  left: 0;
-  z-index: 1200;
-  width: min(24rem, 85vw);
-  height: calc(100vh - 4.8rem);
-  max-height: none;
-  padding: 1rem;
-  background: white;
-  border-right: 1px solid #526475;
-  border-bottom: 0;
-  box-shadow: 2px 0 12px #0003;
-  overflow-y: auto;
+
+/* Panels occupy their own layout space; the map stays below them. */
+#mapPanels {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-areas: "places tours" "filters filters";
+  align-items: start;
+  flex: 0 1 auto;
+  min-height: 0;
+  max-height: 55dvh;
+  overflow: auto;
+  gap: .5rem;
 }
-
-#poiList[hidden] { display: none; }
-
-#poiItems .place-result {
+#mapPanels:has(> :not([hidden])) { padding: .5rem; }
+#mapPanels > [hidden] { display: none; }
+#mapPanels > #poiList,
+#mapPanels > #tourPanel,
+#mapPanels > #filterPanel {
+  position: static;
+  min-width: 0;
   width: 100%;
-  margin: .25rem 0;
-  text-align: left;
+  height: auto;
+  max-height: 38dvh;
+  overflow: auto;
+  padding: .75rem 1rem;
+  background: white;
+  border: 1px solid #526475;
+  border-radius: .5rem;
+  box-shadow: none;
+  overflow-wrap: anywhere;
 }
-
-/* Filterpanel und Karteninhalt werden nach rechts gerückt,
-   wenn die Ortsliste geöffnet ist */
-body:has(#poiList:not([hidden])) #filterPanel {
-  margin-left: min(24rem, 85vw);
+#mapPanels > #poiList { grid-area: places; }
+#mapPanels > #tourPanel { grid-area: tours; }
+#mapPanels > #filterPanel { grid-area: filters; }
+#mapPanels h2 { margin: 0 0 .5rem; }
+#poiItems .place-result { width: 100%; margin: .25rem 0; text-align: left; }
+#filterOptions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(12rem, 100%), 1fr));
+  gap: .3rem 1rem;
 }
-
-@media (max-width: 600px) {
-  #poiList {
-    width: 90vw;
-    top: 5.5rem;
-    height: calc(100vh - 5.5rem);
+#filterOptions label { min-width: 0; }
+@media (max-width: 640px) {
+  #mapPanels {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "places" "tours" "filters";
+    max-height: 50dvh;
   }
-  body:has(#poiList:not([hidden])) #filterPanel {
-    margin-left: 0;
-  }
+  #mapPanels > #poiList,
+  #mapPanels > #tourPanel,
+  #mapPanels > #filterPanel { max-height: 24dvh; }
 }
