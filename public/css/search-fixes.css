@@ -69,3 +69,20 @@
     max-height: 25dvh;
   }
 }
+
+/* Accessible alternatives to the native resize handle. */
+.panel-size-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25rem;
+  margin-bottom: .5rem;
+}
+.panel-size-controls button {
+  min-height: 36px;
+  min-width: 40px;
+  padding: .2rem .4rem;
+  font-size: .9rem;
+  background: white;
+  color: #173b57;
+}
+.panel-size-controls button:hover { background: #e7eff6; }
