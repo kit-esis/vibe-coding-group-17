@@ -124,6 +124,7 @@ window.addEventListener("tourPick", e => {
   draft.render();
 });
 async function showTour(t) {
+  hideRoute();
   hideTour();
   const token = tourRequest;
   const stops = t.pois.map(stopId).map(id => allPois.find(p => String(p.id) === id)).filter(Boolean);
