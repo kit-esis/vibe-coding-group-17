@@ -18,8 +18,10 @@
 <aside id="poiList" hidden><h2>Meine Orte</h2><div id="poiItems"></div></aside>
 <aside id="tourPanel" hidden><h2>Touren</h2><button id="newTourBtn">Neue Tour</button><div id="tourItems"></div></aside>
 <section id="filterPanel" hidden><div id="filterOptions"></div></section>
-<p id="status"></p><section id="routePanel" hidden></section>
+<p id="status" role="status"></p>
+<section id="routePanel" hidden><strong id="routeTitle"></strong><label for="routeMode">Fortbewegung</label><select id="routeMode"><option value="foot">Zu Fuß</option><option value="bike">Fahrrad</option><option value="car">Auto</option></select><span id="routeStatus" role="status"></span><button id="hideRoute" type="button">Route ausblenden</button></section>
+<section id="tourRoutePanel" hidden><span id="tourRouteStatus" role="status"></span><button id="hideTourRoute" type="button">Tour ausblenden</button></section>
 <main id="map"></main>
-<dialog id="poiDialog"><form id="poiForm"><h2>Neuer POI</h2><label>Titel</label><input id="title" required><label>Kategorie</label><select id="category"></select><label>Beschreibung</label><textarea id="description"></textarea><label>Adresse</label><input id="address"><label>Autor:in</label><input id="author" required><button type="submit">Speichern</button><button type="button" id="cancelPoi">Abbrechen</button></form></dialog>
+<dialog id="poiDialog"><form id="poiForm"><h2 id="dialogTitle">Neuer POI</h2><label>Titel</label><input id="title" required><label>Kategorie</label><select id="category"></select><label>Beschreibung</label><textarea id="description"></textarea><label>Adresse</label><input id="address"><label>Autor:in</label><input id="author" required><button type="submit">Speichern</button><button type="button" id="cancelPoi">Abbrechen</button></form></dialog>
 </body>
 </html>
