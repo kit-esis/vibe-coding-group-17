@@ -80,3 +80,14 @@ async function calculateRoute() {
     else routeStatus.textContent = "Route konnte nicht berechnet werden. Bitte versuche es erneut.";
   }
 }
+
+// Shared OSRM servers for routes between ordered POIs.
+async function fetchTourRoute(pois, mode, signal) {
+  const coordinates = pois.map(p => Number(p.lng) + "," + Number(p.lat)).join(";");
+  const response = await fetch(routeServers[mode] + "/route/v1/driving/" + coordinates +
+    "?overview=full&geometries=geojson&steps=false", {signal});
+  if (!response.ok) throw new Error("Routing nicht verfügbar");
+  const data = await response.json();
+  if (data.code !== "Ok" || !data.routes?.length) throw new Error("Keine Route gefunden");
+  return data.routes[0];
+}
