@@ -15,8 +15,10 @@
 <button id="listBtn">Orte</button><button id="tourBtn">Touren</button><button id="filterBtn">Filter</button><button id="newPoiBtn">Neuer POI</button>
 </header>
 <section id="searchResults" hidden></section>
+<div id="mapPanels" aria-label="Orte und Touren">
 <aside id="poiList" hidden><h2>Meine Orte</h2><div id="poiItems"></div></aside>
 <aside id="tourPanel" hidden><h2>Touren</h2><button id="newTourBtn">Neue Tour</button><div id="tourItems"></div><div id="tourEditor" hidden></div><p id="tourStatus" role="status"></p><button id="closeTourBtn" hidden>Tour schließen</button></aside>
+</div>
 <section id="filterPanel" hidden><div id="filterOptions"></div></section>
 <p id="status"></p><section id="routePanel" hidden><strong id="routeTitle"></strong><label for="routeMode">Fortbewegung</label><select id="routeMode"><option value="foot">Zu Fuß</option><option value="bike">Fahrrad</option><option value="car">Auto</option></select><span id="routeStatus" role="status"></span><button id="hideRoute" type="button">Route schließen</button></section>
 <main id="map"></main>
