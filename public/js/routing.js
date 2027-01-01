@@ -18,6 +18,7 @@ function routeButton(coords, name) {
   button.textContent = "Route hierher";
   button.addEventListener("click", e => {
     e.stopPropagation();
+    if (typeof hideTour === "function") hideTour();
     routeTarget = {coords, name};
     routePanel.hidden = false;
     document.getElementById("routeTitle").textContent = "Route: " + name;
