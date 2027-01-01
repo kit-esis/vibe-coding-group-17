@@ -177,6 +177,12 @@ async function loadPois() {
       iconSize: [36, 36], iconAnchor: [18, 36], popupAnchor: [0, -34]});
     const marker = L.marker([p.lat, p.lng], {icon, title: p.title + " – " + c.name});
     marker.bindPopup(popupContent(p));
+    marker.on("click", () => {
+      if (window.tourPicking?.()) {
+        marker.closePopup();
+        window.dispatchEvent(new CustomEvent("tourPick", {detail: p.id}));
+      }
+    });
     return {marker, category: c.id, id: p.id};
   });
   updateVisibility();
