@@ -183,6 +183,7 @@ async function loadPois() {
     return {marker, category: c.id, id: p.id};
   });
   updateVisibility();
+  if (tourState.active) await refreshActiveTour();
 }
 async function initialize() {
   newBtn.disabled = true;
