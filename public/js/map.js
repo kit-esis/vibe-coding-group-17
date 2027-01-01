@@ -24,7 +24,7 @@ function poiMatchesFilters(p) {
 }
 function updateVisibility() {
   for (const {marker, category} of markers) {
-    if (!matchesActiveFilters(category)) map.removeLayer(marker);
+    if (!tourState.selecting && !matchesActiveFilters(category)) map.removeLayer(marker);
     else marker.addTo(map);
   }
   renderList();
@@ -177,6 +177,9 @@ async function loadPois() {
       iconSize: [36, 36], iconAnchor: [18, 36], popupAnchor: [0, -34]});
     const marker = L.marker([p.lat, p.lng], {icon, title: p.title + " – " + c.name});
     marker.bindPopup(popupContent(p));
+    marker.on("click", () => {
+      if (tourState.selecting) { map.closePopup(); toggleTourPoi(p.id); }
+    });
     return {marker, category: c.id, id: p.id};
   });
   updateVisibility();
