@@ -65,3 +65,29 @@ body:has(#poiList:not([hidden])) #filterPanel {
     margin-left: 0;
   }
 }
+
+/* Bottom drawers: override the legacy full-height places sidebar. */
+#mapPanels > #poiList:not([hidden]),
+#mapPanels > #tourPanel:not([hidden]) {
+  position: static;
+  inset: auto;
+  width: 100%;
+  height: auto;
+  max-height: 50vh;
+  max-height: 50dvh;
+  min-height: 0;
+  overflow-y: auto;
+  border: 1px solid #526475;
+  box-shadow: none;
+  flex: 0 1 auto;
+}
+/* Share the available height when both drawers are open. */
+#mapPanels:has(> #poiList:not([hidden])):has(> #tourPanel:not([hidden])) > aside:not([hidden]) {
+  flex: 1 1 0;
+}
+#mapPanels {
+  overflow: hidden;
+  max-height: 50vh;
+  max-height: 50dvh;
+}
+body:has(#poiList:not([hidden])) #filterPanel { margin-left: 0; }
