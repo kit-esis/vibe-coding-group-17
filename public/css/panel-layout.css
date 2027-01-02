@@ -13,12 +13,10 @@
   pointer-events: auto;
 }
 
-/* Filter remains at the top of the panel area. */
+/* Filter panel stays at the top and grows with its content. */
 #filterPanel {
-  position: absolute;
-  top: 0;
-  left: 50%;
-  transform: translateX(-50%);
+  position: relative;
+  margin: 0 auto;
   width: min(28rem, calc(100vw - 2rem));
   max-height: 30vh;
   overflow: auto;
@@ -27,11 +25,11 @@
   box-shadow: 0 3px 14px #0003;
 }
 
-/* Lists are placed below the filter list and never cover the buttons. */
+/* Other lists are rendered below the filter panel. */
 #poiList,
 #tourPanel {
-  position: absolute;
-  top: 32vh;
+  position: relative;
+  margin-top: 1rem;
   width: min(22rem, calc(100vw - 2rem));
   max-height: 45vh;
   overflow: auto;
@@ -41,11 +39,12 @@
 }
 
 #poiList {
-  left: 1rem;
+  margin-left: 1rem;
 }
 
 #tourPanel {
-  right: 1rem;
+  margin-left: auto;
+  margin-right: 1rem;
 }
 
 @media (max-width: 700px) {
@@ -56,14 +55,8 @@
   #filterPanel,
   #poiList,
   #tourPanel {
-    left: 1rem;
-    right: 1rem;
     width: auto;
-    transform: none;
-  }
-
-  #poiList,
-  #tourPanel {
-    top: 32vh;
+    margin-left: 1rem;
+    margin-right: 1rem;
   }
 }
