@@ -13,7 +13,7 @@
   pointer-events: auto;
 }
 
-/* Filter panel is always the top panel. */
+/* Filter panel opens above all other lists. */
 #filterPanel {
   position: absolute;
   top: 0;
@@ -24,6 +24,7 @@
   border: 1px solid #526475;
   border-radius: .6rem;
   box-shadow: 0 3px 14px #0003;
+  z-index: 30;
 }
 
 /* Other lists stay below the filter area and leave more map visible. */
@@ -37,6 +38,7 @@
   border: 1px solid #526475;
   border-radius: .6rem;
   box-shadow: 0 3px 14px #0003;
+  z-index: 10;
 }
 
 #poiList {
