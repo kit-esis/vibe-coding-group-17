@@ -13,50 +13,54 @@
   pointer-events: auto;
 }
 
-/* Compact filter panel in the top left. */
+/* Filter panel stays compact in the top left. */
 #filterPanel {
-  position: relative;
-  margin-left: 1rem;
-  width: min(20rem, calc(100vw - 2rem));
-  max-height: 22vh;
-  overflow: auto;
+  position: absolute;
+  top: 0;
+  left: 1rem;
+  width: min(17rem, calc(100vw - 2rem));
+  max-height: 18vh;
+  overflow-y: auto;
   border: 1px solid #526475;
   border-radius: .6rem;
   box-shadow: 0 3px 14px #0003;
 }
 
-/* Other lists appear below the filter panel without overlap. */
+/* Result lists are placed below the filter area and never overlap. */
 #poiList,
 #tourPanel {
-  position: relative;
-  margin-top: 1rem;
+  position: absolute;
+  top: 20vh;
   width: min(22rem, calc(100vw - 2rem));
   max-height: 45vh;
-  overflow: auto;
+  overflow-y: auto;
   border: 1px solid #526475;
   border-radius: .6rem;
   box-shadow: 0 3px 14px #0003;
 }
 
 #poiList {
-  margin-left: 1rem;
+  right: 1rem;
 }
 
 #tourPanel {
-  margin-left: auto;
-  margin-right: 1rem;
+  right: 1rem;
+  top: calc(20vh + 47vh);
 }
 
 @media (max-width: 700px) {
-  #mapPanels {
-    top: 4.5rem;
-  }
-
   #filterPanel,
   #poiList,
   #tourPanel {
+    position: relative;
+    top: auto;
+    right: auto;
+    left: auto;
     width: auto;
-    margin-left: 1rem;
-    margin-right: 1rem;
+    margin: 0 1rem 1rem;
+  }
+
+  #mapPanels {
+    top: 4.5rem;
   }
 }
