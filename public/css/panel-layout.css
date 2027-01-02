@@ -1,7 +1,7 @@
-/* Separate positions for map panels */
+/* Map panels start below the navigation bar. */
 #mapPanels {
   position: absolute;
-  top: 0;
+  top: 4.5rem;
   left: 0;
   right: 0;
   pointer-events: none;
@@ -13,52 +13,57 @@
   pointer-events: auto;
 }
 
-#poiList {
-  position: absolute;
-  top: 1rem;
-  left: 1rem;
-  width: min(22rem, calc(100vw - 2rem));
-  max-height: 60vh;
-  border: 1px solid #526475;
-  border-radius: .6rem;
-  box-shadow: 0 3px 14px #0003;
-}
-
-#tourPanel {
-  position: absolute;
-  top: 1rem;
-  right: 1rem;
-  width: min(22rem, calc(100vw - 2rem));
-  max-height: 60vh;
-  border: 1px solid #526475;
-  border-radius: .6rem;
-  box-shadow: 0 3px 14px #0003;
-}
-
+/* Filter remains at the top of the panel area. */
 #filterPanel {
   position: absolute;
-  top: 1rem;
+  top: 0;
   left: 50%;
   transform: translateX(-50%);
   width: min(28rem, calc(100vw - 2rem));
-  max-height: 60vh;
+  max-height: 30vh;
+  overflow: auto;
   border: 1px solid #526475;
   border-radius: .6rem;
   box-shadow: 0 3px 14px #0003;
+}
+
+/* Lists are placed below the filter list and never cover the buttons. */
+#poiList,
+#tourPanel {
+  position: absolute;
+  top: 32vh;
+  width: min(22rem, calc(100vw - 2rem));
+  max-height: 45vh;
   overflow: auto;
+  border: 1px solid #526475;
+  border-radius: .6rem;
+  box-shadow: 0 3px 14px #0003;
+}
+
+#poiList {
+  left: 1rem;
+}
+
+#tourPanel {
+  right: 1rem;
 }
 
 @media (max-width: 700px) {
+  #mapPanels {
+    top: 4.5rem;
+  }
+
+  #filterPanel,
   #poiList,
-  #tourPanel,
-  #filterPanel {
+  #tourPanel {
     left: 1rem;
     right: 1rem;
     width: auto;
     transform: none;
   }
 
+  #poiList,
   #tourPanel {
-    top: 50%;
+    top: 32vh;
   }
 }
