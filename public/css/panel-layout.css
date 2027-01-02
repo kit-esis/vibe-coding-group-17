@@ -13,7 +13,7 @@
   pointer-events: auto;
 }
 
-/* Filter panel opens above all other lists. */
+/* Filter panel always stays at the top and is not pushed by other panels. */
 #filterPanel {
   position: absolute;
   top: 0;
@@ -27,11 +27,11 @@
   z-index: 30;
 }
 
-/* Other lists stay below the filter area and leave more map visible. */
+/* Places and tours always appear below the filter panel. */
 #poiList,
 #tourPanel {
   position: absolute;
-  right: 1rem;
+  left: 1rem;
   width: min(16rem, calc(100vw - 2rem));
   max-height: 22vh;
   overflow-y: auto;
