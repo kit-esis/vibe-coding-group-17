@@ -13,19 +13,19 @@
   pointer-events: auto;
 }
 
-/* Filter panel stays at the top and grows with its content. */
+/* Compact filter panel in the top left. */
 #filterPanel {
   position: relative;
-  margin: 0 auto;
-  width: min(28rem, calc(100vw - 2rem));
-  max-height: 30vh;
+  margin-left: 1rem;
+  width: min(20rem, calc(100vw - 2rem));
+  max-height: 22vh;
   overflow: auto;
   border: 1px solid #526475;
   border-radius: .6rem;
   box-shadow: 0 3px 14px #0003;
 }
 
-/* Other lists are rendered below the filter panel. */
+/* Other lists appear below the filter panel without overlap. */
 #poiList,
 #tourPanel {
   position: relative;
