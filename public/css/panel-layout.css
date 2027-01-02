@@ -1,0 +1,64 @@
+/* Separate positions for map panels */
+#mapPanels {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  pointer-events: none;
+  z-index: 1000;
+}
+
+#mapPanels aside,
+#mapPanels section {
+  pointer-events: auto;
+}
+
+#poiList {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  width: min(22rem, calc(100vw - 2rem));
+  max-height: 60vh;
+  border: 1px solid #526475;
+  border-radius: .6rem;
+  box-shadow: 0 3px 14px #0003;
+}
+
+#tourPanel {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  width: min(22rem, calc(100vw - 2rem));
+  max-height: 60vh;
+  border: 1px solid #526475;
+  border-radius: .6rem;
+  box-shadow: 0 3px 14px #0003;
+}
+
+#filterPanel {
+  position: absolute;
+  top: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(28rem, calc(100vw - 2rem));
+  max-height: 60vh;
+  border: 1px solid #526475;
+  border-radius: .6rem;
+  box-shadow: 0 3px 14px #0003;
+  overflow: auto;
+}
+
+@media (max-width: 700px) {
+  #poiList,
+  #tourPanel,
+  #filterPanel {
+    left: 1rem;
+    right: 1rem;
+    width: auto;
+    transform: none;
+  }
+
+  #tourPanel {
+    top: 50%;
+  }
+}
