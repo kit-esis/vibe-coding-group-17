@@ -13,26 +13,26 @@
   pointer-events: auto;
 }
 
-/* Filter panel stays compact in the top left. */
+/* Filter panel is always the top panel. */
 #filterPanel {
   position: absolute;
   top: 0;
   left: 1rem;
-  width: min(15rem, calc(100vw - 2rem));
-  max-height: 15vh;
+  width: min(13rem, calc(100vw - 2rem));
+  max-height: 12vh;
   overflow-y: auto;
   border: 1px solid #526475;
   border-radius: .6rem;
   box-shadow: 0 3px 14px #0003;
 }
 
-/* Lists are moved higher and reduced so more of the map remains visible. */
+/* Other lists stay below the filter area and leave more map visible. */
 #poiList,
 #tourPanel {
   position: absolute;
-  top: 17vh;
-  width: min(19rem, calc(100vw - 2rem));
-  max-height: 34vh;
+  right: 1rem;
+  width: min(16rem, calc(100vw - 2rem));
+  max-height: 22vh;
   overflow-y: auto;
   border: 1px solid #526475;
   border-radius: .6rem;
@@ -40,12 +40,11 @@
 }
 
 #poiList {
-  right: 1rem;
+  top: 14vh;
 }
 
 #tourPanel {
-  right: 1rem;
-  top: calc(17vh + 36vh);
+  top: calc(14vh + 24vh);
 }
 
 @media (max-width: 700px) {
